@@ -1,0 +1,13 @@
+[features]
+resolution = true
+skip-lint = false
+
+[programs.devnet]
+solbuzz_escrow = "Gw9HvRtTmDmTwgNvYFDQ3sxCX843GSYxWuoHmWfUX334"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solbuzz/deployer.json"
+
+[scripts]
+test = "cargo test -p solbuzz_escrow --test escrow"

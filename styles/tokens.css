@@ -1,0 +1,84 @@
+:root {
+  --sb-black: rgb(0, 0, 0);
+  --sb-near-black: rgb(4, 7, 10);
+  --sb-panel: rgb(19, 23, 28);
+  --sb-raised: rgb(39, 46, 53);
+  --sb-fill: rgb(28, 28, 28);
+
+  --sb-text: rgb(255, 255, 255);
+  --sb-text-70: rgba(255, 255, 255, 0.7);
+  --sb-text-60: rgba(255, 255, 255, 0.6);
+  --sb-text-50: rgba(255, 255, 255, 0.5);
+  --sb-text-40: rgba(255, 255, 255, 0.4);
+
+  --sb-border: rgba(255, 255, 255, 0.1);
+  --sb-fill-05: rgba(255, 255, 255, 0.05);
+  --sb-fill-02: rgba(255, 255, 255, 0.02);
+
+  --sb-blue: rgb(92, 168, 255);
+  --sb-blue-light: rgb(163, 206, 255);
+  --sb-blue-mid: rgb(82, 162, 237);
+  --sb-blue-bright: rgb(65, 169, 255);
+  --sb-blue-tint: rgba(0, 140, 255, 0.1);
+  --sb-blue-glow: rgba(111, 190, 255, 0.3);
+  --sb-glow-core: rgb(37, 139, 255);
+  --sb-violet: rgb(197, 114, 238);
+
+  --sb-gradient-accent: radial-gradient(56% 55% at 50% 50%, rgb(66, 170, 255), var(--sb-violet));
+  --sb-nav-fill: linear-gradient(180deg, rgba(94, 94, 94, 0.4) 0%, rgba(40, 40, 40, 0.4) 100%);
+  --sb-nav-shadow: inset 0 1px 2px 0 rgba(255, 255, 255, 0.2);
+  --sb-panel-fill: rgba(5, 7, 10, 0.73);
+
+  --sb-btn-shadow: inset 0 0 10px 0 rgba(255, 255, 255, 0.65), 0 5px 18px 0 rgba(99, 176, 247, 0);
+  --sb-btn-shadow-hover: inset 0 0 12px 0 rgba(255, 255, 255, 0.75), 0 5px 22px 0 rgba(99, 176, 247, 0.42);
+  --sb-chip-shadow: inset 0 0 9px 0 rgba(111, 190, 255, 0.3);
+  --sb-card-shadow:
+    0 0.8px 0.8px -0.9px rgba(0, 0, 0, 0.18),
+    0 2.4px 2.4px -1.9px rgba(0, 0, 0, 0.17),
+    0 6.4px 6.4px -2.8px rgba(0, 0, 0, 0.15),
+    0 20px 20px -3.75px rgba(0, 0, 0, 0.06);
+  --sb-shell-shadow: inset 0 0 23px rgba(255, 255, 255, 0.14);
+
+  --sb-success: rgb(94, 214, 150);
+  --sb-success-tint: rgba(94, 214, 150, 0.12);
+  --sb-warning: rgb(255, 196, 92);
+  --sb-warning-tint: rgba(255, 196, 92, 0.12);
+  --sb-danger: rgb(255, 128, 128);
+  --sb-danger-tint: rgba(255, 128, 128, 0.12);
+
+  --sb-radius-card: 28px;
+  --sb-radius-pill: 100px;
+  --sb-radius-panel: 40px;
+  --sb-radius-small: 10px;
+
+  --sb-blur-glass: 24px;
+  --sb-blur-blob: 100px;
+
+  --sb-font-ui: var(--font-inter), "Inter", system-ui, sans-serif;
+  --sb-font-display: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+
+  --sb-size-display-xl: clamp(3rem, 8vw + 0.5rem, 5.375rem);
+  --sb-size-display-l: clamp(2.5rem, 5vw + 0.75rem, 4.375rem);
+  --sb-size-display-m: clamp(2.25rem, 4vw + 0.5rem, 3.875rem);
+  --sb-size-display-s: clamp(2rem, 3vw + 0.5rem, 3rem);
+  --sb-size-lead: clamp(1.125rem, 1.5vw + 0.5rem, 1.75rem);
+  --sb-size-body: 1rem;
+  --sb-size-small: 0.8125rem;
+
+  --sb-pad-page: 20px;
+  --sb-pad-card: 32px;
+  --sb-max-width: 1280px;
+  --sb-tap: 44px;
+}
+
+@media (min-width: 810px) {
+  :root {
+    --sb-pad-page: 40px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --sb-pad-page: 80px;
+  }
+}
