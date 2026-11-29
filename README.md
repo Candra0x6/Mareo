@@ -1,8 +1,8 @@
-# SolBuzz
+# Mareo
 
 Proof-of-distribution micro-bounties on Solana. A founder escrows SOL in a campaign. A creator publishes a post, pastes the URL, and a verifier scrapes it, checks it, and pays the reward on-chain. A second claim of the same URL is blocked by an on-chain receipt.
 
-Built for the Dev3pack Global Hackathon. Devnet only. The repository folder is called `Mareo`, the product is SolBuzz.
+Built for the Dev3pack Global Hackathon. Devnet only. The Anchor program keeps its deployed name `solbuzz_escrow`.
 
 ## Status of this build (read first)
 

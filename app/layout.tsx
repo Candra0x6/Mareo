@@ -22,9 +22,9 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: { default: "SolBuzz", template: "%s | SolBuzz" },
+  title: { default: "Mareo", template: "%s | Mareo" },
   description: "Lock SOL in escrow, let creators publish, and pay them the moment their post is verified.",
-  applicationName: "SolBuzz",
+  applicationName: "Mareo",
   icons: { icon: "/icon.png", apple: "/icon-192.png" },
 };
 

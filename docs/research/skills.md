@@ -1,4 +1,4 @@
-# Skills per role - SolBuzz
+# Skills per role - Mareo
 
 Written 2026-11-28. Skills are from the installed list. Each role loads only what is in its row; load order is top to bottom.
 
@@ -41,7 +41,7 @@ Local toolchain already present: anchor-cli 1.0.1, solana-cli 3.1.14, surfpool 1
 | `work:react-components` | Card, modal, form primitives with composition over configuration |
 | `work:typescript-types` | Props and form state as discriminated unions (idle, verifying, paid, duplicate, error) |
 | `frontend-design:frontend-design` | Direction for the reskin so it does not read as the Artify template |
-| `pixel-perfect` | Only if the user supplies a SolBuzz mockup; the current HTML has none of the screens |
+| `pixel-perfect` | Only if the user supplies a Mareo mockup; the current HTML has none of the screens |
 | `imagegen-frontend` | Optional hero or campaign art if needed |
 | `work:motion-react` | Optional: claim progress and payout confirmation motion (Motion 13) |
 | `work:animation-qa` | Run before shipping any motion, especially on a mid-range Android phone |

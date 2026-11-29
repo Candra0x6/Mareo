@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "SolBuzz",
-    short_name: "SolBuzz",
+    name: "Mareo",
+    short_name: "Mareo",
     description: "Get paid in SOL the moment your post is verified.",
     start_url: "/",
     scope: "/",

@@ -87,7 +87,7 @@ export function describeFailure(failure: ApiFailure): string {
     case "invalid_input":
       return "Check the wallet address and the link, then try again.";
     case "network":
-      return "Could not reach SolBuzz. Check your connection and try again.";
+      return "Could not reach Mareo. Check your connection and try again.";
     default:
       return "Something went wrong on our side. Try again in a moment.";
   }

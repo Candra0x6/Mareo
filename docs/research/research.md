@@ -1,10 +1,10 @@
-# SolBuzz (project dir "Mareo") - research
+# Mareo (project dir "Mareo") - research
 
 Written 2026-11-28. Hackathon window is 27-29 Nov 2026, so roughly one day remains. Every recommendation below optimises for a working end-to-end demo, not for a complete protocol.
 
 ## 1. What the PRD asks for
 
-SolBuzz is a micro-bounty escrow on Solana. A founder locks SOL in a `Campaign` PDA. A creator publishes a post that mentions a keyword and links the target domain, then pastes the URL and a wallet. `/api/verify` scrapes the URL with Firecrawl, checks keyword, domain and word count, de-duplicates by URL hash and content hash in Supabase, and co-signs `claim_bounty`. That instruction creates a `ClaimReceipt` PDA and pays the creator.
+Mareo is a micro-bounty escrow on Solana. A founder locks SOL in a `Campaign` PDA. A creator publishes a post that mentions a keyword and links the target domain, then pastes the URL and a wallet. `/api/verify` scrapes the URL with Firecrawl, checks keyword, domain and word count, de-duplicates by URL hash and content hash in Supabase, and co-signs `claim_bounty`. That instruction creates a `ClaimReceipt` PDA and pays the creator.
 
 - Tracks: Best App Overall on Solana, and Best Mobile App Built on Solana Mobile.
 - Sponsors the PRD maps: Solana, Solana Mobile, Firecrawl, Supabase, ElevenLabs. All five appear on the hackathon page, so the mapping is accurate.
@@ -54,7 +54,7 @@ RPC: use a devnet RPC with a key (Helius or similar) for the demo. The public de
 
 File: `Artify AI (11_28_2026 9：47：45 PM).html`, 4.3 MB, saved with SingleFile from https://artify.framer.wiki/ (a Framer template "Artify AI", an AI image generator landing page by Hossein, generator tag Framer 5351ffe).
 
-**It is not a SolBuzz UI.** It is a marketing landing page with no campaign feed, form, wallet or modal. Treat it as a visual style reference only: reuse the dark premium look, rebuild the screens. Do not try to port its DOM; it is Framer-generated markup with hashed token variables and about 8 `<style>` blocks, 104 `<img>` and 91 `<svg>`, with 96 inlined AVIF and 96 SVG data URIs.
+**It is not a Mareo UI.** It is a marketing landing page with no campaign feed, form, wallet or modal. Treat it as a visual style reference only: reuse the dark premium look, rebuild the screens. Do not try to port its DOM; it is Framer-generated markup with hashed token variables and about 8 `<style>` blocks, 104 `<img>` and 91 `<svg>`, with 96 inlined AVIF and 96 SVG data URIs.
 
 ### Screens and sections (top to bottom)
 Nav (Home, Features, Gallery, Pricing, and a CTA) -> Hero ("Generate Stunning AI Images", subline, "Available on iOS" button, image ticker) -> Features ("AI-Powered Image Creation", three cards: High-Resolution Downloads, Smart Adjustments, Style Options) -> Gallery ("Get Inspired", "discover More" link, ticker of 104 images) -> How it works (three numbered steps: Enter Your Idea, AI Generates Your Image, Save & Share, with a mobile mockup) -> CTA band ("Boost Your Business with Custom Imagery") -> Pricing ("Plans That Suit You": Basic Free, Pro $9.99, feature lists) -> Get the app block -> Footer (Quick Links, Contact Us, Legal, socials, credit line "Template by Hossein").
@@ -71,7 +71,7 @@ Nav (Home, Features, Gallery, Pricing, and a CTA) -> Hero ("Generate Stunning AI
 - **Breakpoints:** Framer set: <=809 mobile, 810-1199 tablet, >=1200 desktop. Hover handled under `(pointer:fine)`.
 - **Layer names worth keeping as component names:** Blue Button With/Without Icon, Social Button, Contact Link, Hero Ticker Image, Card Image, Mobile Wrap, Icon Container.
 
-### Mapping to SolBuzz
+### Mapping to Mareo
 | Existing | Becomes |
 | :--- | :--- |
 | Dark panels with 0.1 white borders, 25px radius | Campaign card on `/` |
@@ -87,9 +87,9 @@ Licensing: the file is a purchased Framer template ("Buy this Template" in the f
 
 ## 6. Open questions
 
-1. Product name: PRD says SolBuzz, the folder is Mareo. Which name goes in the repo, README and UI?
+1. Product name: PRD says Mareo, the folder is Mareo. Which name goes in the repo, README and UI?
 2. Does a PWA satisfy "Built on Solana Mobile", or does the track require an Android/Seeker native build or dApp Store listing? Hackathon FAQ did not load.
-3. Is the visual direction "reskin the Artify dark look", or a new design? The HTML has no SolBuzz screens.
+3. Is the visual direction "reskin the Artify dark look", or a new design? The HTML has no Mareo screens.
 4. Devnet only, or a mainnet demo with real SOL? Recommendation: devnet.
 5. Who holds the verifier keypair and the Firecrawl, Supabase and ElevenLabs keys? Do accounts and keys already exist?
 6. Adopt the proof-of-authorship code from risk 1? Recommendation: yes.

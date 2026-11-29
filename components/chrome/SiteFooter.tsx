@@ -6,7 +6,7 @@ export function SiteFooter() {
     <footer className="sb-footer">
       <div className="sb-container sb-footer__grid">
         <div>
-          <Link href="/" className="sb-footer__brand" aria-label="SolBuzz home">
+          <Link href="/" className="sb-footer__brand" aria-label="Mareo home">
             <Logo size={36} />
           </Link>
           <p className="sb-body" style={{ marginTop: 16, maxWidth: 320 }}>
@@ -59,7 +59,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="sb-container sb-footer__credit">
-        <p className="sb-small">SolBuzz. Built for the Dev3pack Global Hackathon.</p>
+        <p className="sb-small">Mareo. Built for the Dev3pack Global Hackathon.</p>
       </div>
     </footer>
   );

@@ -114,7 +114,7 @@ export function ConnectWalletButton({ variant = "nav" }: { variant?: Variant }) 
           </div>
           {connectors.length === 0 ? (
             <p className="sb-notice">
-              No wallet found. Install Phantom or Solflare, or on Android open SolBuzz in Chrome so Mobile Wallet
+              No wallet found. Install Phantom or Solflare, or on Android open Mareo in Chrome so Mobile Wallet
               Adapter can connect.
             </p>
           ) : (

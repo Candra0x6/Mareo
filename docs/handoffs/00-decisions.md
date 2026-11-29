@@ -1,4 +1,4 @@
-# 00 — Decisions (SolBuzz, 28 Nov 2026)
+# 00 — Decisions (Mareo, 28 Nov 2026)
 
 Resolves the open questions in `docs/research/research.md` section 6. Defaults below are what every role builds against. Items marked **ASK USER** block something real.
 
@@ -10,7 +10,7 @@ Resolves the open questions in `docs/research/research.md` section 6. Defaults b
 | 6 | Proof of authorship | **Adopted.** Claim code = `SB-` + first 8 base58 chars of the claimant wallet. The post must contain it verbatim. | Research risk 1: without it anyone can claim someone else's post. |
 | 7 | SOL or USDC | **SOL only.** USDC/Token-2022 is P2 and not built. | PRD P2. |
 | 8 | ElevenLabs | **P1, server-side API call, cached per campaign.** Cut first if time is short. | PRD P1, no effect on the demo path. |
-| 3 | Visual direction | **CONFIRMED USER DECISION (28 Nov): the UI is built from the existing Artify AI HTML export.** Reskin and reuse its design language, layout, components and tokens for the SolBuzz screens (landing, campaign create, campaign list/detail, claim, dashboard). It is no longer "style reference only". Screens the template lacks are composed from its existing pieces. Guardrail kept from research section 5: the file is a purchased Framer template, so rebuild the look in Next.js from its measured tokens and section patterns; do not ship its inlined images, copy or Framer runtime, and do not port its DOM. | User instruction; research section 5 gives the measured tokens and the section map. |
+| 3 | Visual direction | **CONFIRMED USER DECISION (28 Nov): the UI is built from the existing Artify AI HTML export.** Reskin and reuse its design language, layout, components and tokens for the Mareo screens (landing, campaign create, campaign list/detail, claim, dashboard). It is no longer "style reference only". Screens the template lacks are composed from its existing pieces. Guardrail kept from research section 5: the file is a purchased Framer template, so rebuild the look in Next.js from its measured tokens and section patterns; do not ship its inlined images, copy or Framer runtime, and do not port its DOM. | User instruction; research section 5 gives the measured tokens and the section map. |
 | 9 | Team split | **Four roles, Program and Backend run in parallel from t0, Frontend starts when Backend's scaffold step S0 is reported, Release last.** | Dependencies in `00-overview.md`. |
 | 10 | Demo sources | **A public GitHub Gist/README and a personal blog page (or Telegraph/Write.as page), both rehearsed.** X, Medium and Substack are not used. | Research risk 8. |
 | 11 | Submission | **Public repo, README, 2-3 min video (PRD).** Form fields are confirmed by the user at https://hack.dev3pack.xyz/faq. | FAQ did not load during research. |
@@ -27,7 +27,7 @@ Resolves the open questions in `docs/research/research.md` section 6. Defaults b
 
 ## ASK USER (these genuinely need an answer)
 
-1. **Product name: SolBuzz or Mareo?** Default if no answer: **SolBuzz** everywhere (PRD, program name `solbuzz_escrow`, UI, README); `Mareo` stays only as the folder name. Changing later is a rename across program, IDL and UI, so answer before dispatch.
+1. **Product name: Mareo or Mareo?** Default if no answer: **Mareo** everywhere (PRD, program name `solbuzz_escrow`, UI, README); `Mareo` stays only as the folder name. Changing later is a rename across program, IDL and UI, so answer before dispatch.
 2. **Solana Mobile track eligibility of a PWA.** Unknown. Default: ship PWA and mention MWA in the submission. If the track requires an Android/Seeker native build or dApp Store listing, the Mobile track is out of reach in the time left and we target Best App Overall only. The user should check https://hack.dev3pack.xyz/faq.
 3. **Keypairs and accounts.** Needed from the user, never created by an agent into the repo:
    - Permission for the Program role to generate a **throwaway devnet deployer keypair** and a **devnet-only verifier keypair** outside the repo (`~/.config/solbuzz/`, chmod 600) and to run `solana airdrop` on devnet only. Default: allowed on "yes".

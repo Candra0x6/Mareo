@@ -17,7 +17,7 @@ MCP: Solana Developer MCP for wallet and framework-kit docs if present. Figma MC
 `app/**` except `app/api/**` and `app/actions.json/**`, `components/**`, `lib/client/**`, `styles/**`, `public/**`, `tests/ui/**`. You never edit `package.json`, lockfile, `next.config.*`, `lib/shared/**`, `lib/solana/**`: ask the PM.
 
 ## Responsibilities
-Build every SolBuzz screen from the Artify look and wire them to the APIs and the program through the contracts. Make the demo path work at 390px on Android Chrome.
+Build every Mareo screen from the Artify look and wire them to the APIs and the program through the contracts. Make the demo path work at 390px on Android Chrome.
 
 ## Scope
 ### In scope
@@ -27,7 +27,7 @@ Design tokens as CSS variables, shared chrome, landing, campaign feed, campaign 
 API routes and server logic (02). Program (01). Seed script, README, deploy (04). Copying the template's images, copy or Framer runtime. A native Solana Mobile build. Pricing page (not needed).
 
 ## Objectives
-SolBuzz looks like the Artify template (dark premium, blue-violet glow, Instrument Serif accent, 25px glass cards, pill buttons) and the whole claim flow is usable one-handed on a phone.
+Mareo looks like the Artify template (dark premium, blue-violet glow, Instrument Serif accent, 25px glass cards, pill buttons) and the whole claim flow is usable one-handed on a phone.
 
 ## Design-system inventory (embedded verbatim from research section 5; measured from the HTML's CSS)
 
@@ -51,9 +51,9 @@ Licensing: purchased template. Recreate tokens and structure; never ship its ima
 
 Step zero (P0): verify these numbers against the HTML yourself with `rg -o` on the CSS (colors, `border-radius`, `backdrop-filter`, `font-size`), write the confirmed values into `styles/tokens.css`, and record any value you corrected in your report. Then take a headless-Chrome screenshot of each template section at 390px and 1440px into a scratch directory outside the repo to diff against.
 
-## Screen mapping (each SolBuzz screen onto existing template pieces)
+## Screen mapping (each Mareo screen onto existing template pieces)
 
-| SolBuzz screen | Route | Built from | New composition needed |
+| Mareo screen | Route | Built from | New composition needed |
 |---|---|---|---|
 | Landing | `/` top | Nav + Hero (headline with Instrument Serif italic accent word, subline, blue pill CTA "Browse campaigns", blurred blob) + Features (3 cards: Escrow on-chain / Verified in seconds / Paid instantly) + How it works (3 numbered steps: Lock SOL, Publish, Get paid, with Mobile Wrap showing the claim sheet) + CTA band + Footer | Replace image ticker with recent-payouts ticker (tx links) fed by `GET /api/payouts` (P1; static placeholder row is P0) |
 | Campaign list | `/` below hero, anchor `#campaigns` | Gallery section layout ("Get Inspired" -> "Live campaigns"), Features card shell (25px, white 0.1 border, 0.02 fill, blur 24) | Campaign card: title, domain chip, reward and remaining pool, progress of pool, claims count, "Claim" pill; empty and loading skeleton states |
@@ -63,7 +63,7 @@ Step zero (P0): verify these numbers against the HTML yourself with `rg -o` on t
 | Dashboard | `/dashboard` (P1) | Features cards for stat tiles, Pricing list layout for the campaign table | Founder's campaigns (`GET /api/campaigns?creator=`), remaining pool, claims, close-campaign action (signs `close_campaign`), payouts list |
 | Wallet chip | header | Nav + Social Button shape | Connect button, address chip, disconnect menu |
 
-Template sections not used: Pricing plans and Get the app block (remove, do not leave Artify copy anywhere). All copy is SolBuzz copy written by you in English.
+Template sections not used: Pricing plans and Get the app block (remove, do not leave Artify copy anywhere). All copy is Mareo copy written by you in English.
 
 ## Requirements
 - P0: `styles/tokens.css` with verified tokens; Inter and Instrument Serif via `next/font`; shared header, footer and buttons in `components/**` (name them after the template components above where they map).
@@ -73,7 +73,7 @@ Template sections not used: Pricing plans and Get the app block (remove, do not 
 - P0: `/launch` form builds and signs `create_campaign` with the generated client in `lib/solana/generated/` through framework-kit, waits for confirmation, then calls `POST /api/campaigns`; handles wallet rejection and insufficient balance with readable errors.
 - P0: Wallet connect with Wallet Standard discovery and Mobile Wallet Adapter registered through `@solana-mobile/wallet-standard-mobile`; wallet code lives in client leaves only (hydration safe). Creator claim does not require connecting (address can be pasted); connect only autofills.
 - P0: Layout works at 390px first, then 810 and 1200+ per the template breakpoints; tap targets at least 44px; focus-visible rings; no horizontal scroll at 390px.
-- P0: `app/manifest.ts` or `public/manifest.webmanifest`, icons 192/512 created by you (SolBuzz mark, not the template's), `display: standalone`, theme color black.
+- P0: `app/manifest.ts` or `public/manifest.webmanifest`, icons 192/512 created by you (Mareo mark, not the template's), `display: standalone`, theme color black.
 - P1: `/campaigns/[pda]` detail page, dashboard with close-campaign, payouts ticker, audio-pitch button (plays `audioUrl`, hidden when null).
 - P1: motion: card entrance and claim progress with Motion 13, all behind `prefers-reduced-motion`; the template's Lenis smooth scroll only if it does not cost mobile performance.
 - P1: `design-review` accessibility and responsive pass; `work:animation-qa` pass.

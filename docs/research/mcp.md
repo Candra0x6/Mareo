@@ -1,4 +1,4 @@
-# MCP servers - SolBuzz
+# MCP servers - Mareo
 
 Written 2026-11-28. Checked against `claude mcp list` on this machine and against vendor docs. **Nothing was installed.** Commands below are for the user or a gated step to run. Scope default: `--scope project` writes `.mcp.json` in the repo root; keep secrets out of it (use env var expansion or `--scope user`).
 
@@ -8,7 +8,7 @@ Written 2026-11-28. Checked against `claude mcp list` on this machine and agains
 | :--- | :--- | :--- |
 | `supabase` (plugin `supabase:supabase`, `https://mcp.supabase.com/mcp`) | Needs authentication | Create the project, apply `supabase/schema.sql`, inspect the `claims` constraints, read logs. Authenticate with `/mcp` then pick supabase. |
 | `vercel` (plugin `vercel:vercel`, `https://mcp.vercel.com`) | Needs authentication | Deploy status, env vars, runtime logs for `/api/verify` timeouts |
-| `figma` (`https://mcp.figma.com/mcp`) | Needs authentication | Only if a SolBuzz design file exists; the supplied HTML is a Framer export, not Figma |
+| `figma` (`https://mcp.figma.com/mcp`) | Needs authentication | Only if a Mareo design file exists; the supplied HTML is a Framer export, not Figma |
 | `claude.ai ElevenLabs` (`https://api.elevenlabs.io/v1/mcp-claude-marketplace`) | Needs authentication | P1 audio pitch: generate and test voice lines. The shipped feature should call the ElevenLabs API from the server instead. |
 | `claude.ai Framer` (`https://mcp.framer.com/mcp`) | Needs authentication | Could read the source Framer template if that is ever needed; low value |
 | `railway` | Connected | Not needed (Vercel hosts the app). Skip unless the verifier is moved to a long-running worker. |

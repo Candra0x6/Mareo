@@ -6,7 +6,7 @@ export function SiteHeader() {
   return (
     <header>
       <nav className="sb-nav" aria-label="Main">
-        <Link href="/" className="sb-nav__brand" aria-label="SolBuzz home">
+        <Link href="/" className="sb-nav__brand" aria-label="Mareo home">
           <Logo variant="mark" size={30} />
         </Link>
         <ul className="sb-nav__links">

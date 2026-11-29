@@ -43,7 +43,7 @@ export function Logo({ variant = "full", size = 32 }: LogoProps) {
     <span className="sb-logo" style={{ fontSize: `${size * 0.78}px` }}>
       <LogoMark size={size} />
       <span className="sb-logo__word">
-        Sol<span className="sb-serif">Buzz</span>
+        Mar<span className="sb-serif">eo</span>
       </span>
     </span>
   );

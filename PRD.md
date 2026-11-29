@@ -1,4 +1,4 @@
-# Product Requirements Document (PRD): **SolBuzz**
+# Product Requirements Document (PRD): **Mareo**
 **Tagline:** *Proof-of-Distribution & Attention Micro-Bounties on Solana*  
 **Target Event:** [Dev3pack Global Hackathon](https://hack.dev3pack.xyz/) (27–29 November 2026)  
 **Tracks:** Best App Overall on Solana · Best Mobile App Built on Solana Mobile  
@@ -15,7 +15,7 @@ Early-stage startups, indie builders, and hackathon teams ship great products on
 ---
 
 ## 2. Solution Overview
-**SolBuzz** is a permissionless micro-bounty protocol on Solana where startups lock a small SOL/USDC pool into an on-chain escrow, and anyone who publishes a genuine review, tutorial, or thread linking to the product gets **verified in seconds by Firecrawl** and **paid automatically on Solana**.
+**Mareo** is a permissionless micro-bounty protocol on Solana where startups lock a small SOL/USDC pool into an on-chain escrow, and anyone who publishes a genuine review, tutorial, or thread linking to the product gets **verified in seconds by Firecrawl** and **paid automatically on Solana**.
 
 ### Why Solana? (Blockchain Removal Test)
 If you replace Solana with a normal database + Stripe:
@@ -27,7 +27,7 @@ If you replace Solana with a normal database + Stripe:
 
 ## 3. Target Users & Personas
 
-| Persona | Goal | Pain Today | SolBuzz Value |
+| Persona | Goal | Pain Today | Mareo Value |
 | :--- | :--- | :--- | :--- |
 | **Startup / Hackathon Founder** | Get the first 20–100 authentic reviews, blog posts, and backlinks | Ads are expensive; cold DMing influencers doesn't scale | Lock `0.5–2 SOL` once; pay **only** when Firecrawl verifies real content & links |
 | **Student / Community Creator** | Monetize writing threads, Medium/Substack posts, or GitHub guides | No way to earn $1–$5 per post without sponsorship deals | Paste published URL → instant verification → SOL lands in wallet in <2s |
@@ -36,7 +36,7 @@ If you replace Solana with a normal database + Stripe:
 
 ## 4. Sponsor & Ecosystem Integration
 
-| Sponsor | Role in SolBuzz | Integration Type |
+| Sponsor | Role in Mareo | Integration Type |
 | :--- | :--- | :--- |
 | **Solana** | Anchor Escrow PDA (`Campaign`, `ClaimReceipt`), instant SOL/USDC payout, Solana Actions/Blinks | **Critical** |
 | **Solana Mobile** | Mobile-first responsive PWA / Seeker MWA flow for one-tap claim & payout notifications | **Critical** |
@@ -131,7 +131,7 @@ flowchart LR
 ---
 
 ## 9. 30-Second Judge Demo Script
-1. **0:00–0:08:** Show a live campaign on SolBuzz (*"Dev3pack Global Hackathon — 0.05 SOL per verified post, 0.90 SOL remaining in escrow"*).
+1. **0:00–0:08:** Show a live campaign on Mareo (*"Dev3pack Global Hackathon — 0.05 SOL per verified post, 0.90 SOL remaining in escrow"*).
 2. **0:08–0:18:** Paste a real published blog/post URL mentioning `Dev3pack` + `hack.dev3pack.xyz` and click **Verify & Claim**.
 3. **0:18–0:25:** Show **Firecrawl** extracting the Markdown, passing the word-count & hash check, and triggering the **Solana** payout.
 4. **0:25–0:30:** Click the returned Solana transaction signature → balance increases immediately; try submitting the same URL again → **blocked** as duplicate!

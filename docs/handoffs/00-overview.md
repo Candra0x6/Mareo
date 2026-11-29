@@ -1,4 +1,4 @@
-# 00 — Overview (SolBuzz)
+# 00 — Overview (Mareo)
 
 Deadline: submission 29 Nov 2026. Today: 28 Nov. Everything is cut to the demo path. Read `00-decisions.md` and `contracts.md` before any role file.
 

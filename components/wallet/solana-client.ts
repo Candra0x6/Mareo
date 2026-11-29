@@ -8,7 +8,7 @@ function registerMobileWallets(): void {
   try {
     registerMwa({
       appIdentity: {
-        name: "SolBuzz",
+        name: "Mareo",
         uri: window.location.origin,
         icon: "/icon.png",
       },

@@ -1,42 +1,49 @@
-# Video script (2 to 3 minutes) and 30 second cut
+# Mareo demo video script (target 2:20, range 2:00 to 2:30)
 
-Recording is done by a human. Decide before recording which path is shown and say so on screen or in the voice-over:
+Live app: https://solbuzz.vercel.app. Real Firecrawl scrape, Solana devnet. Voice-over in English, about 330 words at a calm 145 wpm.
 
-- Fixture mode (works now): put "Fixture mode, recorded page content" on screen during step 3 and 4.
-- Real scrape (BLOCKED until a Firecrawl key and published posts exist): no label needed.
+## Rules for the take
 
-Latency: quote only a number you measured. Today only the fixture path was measured (about 1070 ms, excludes Firecrawl). Do not say "under 2 seconds".
+- Say only what was measured. The real run (Gist, Firecrawl, devnet payout) took 6.1 s end to end. Say "about six seconds", never "instant" or "under 2 seconds".
+- Show devnet in the explorer URL. Say "devnet" once out loud.
+- No `.env`, keypair, or terminal with keys on screen.
+- Phone viewport 390px for the claim flow, desktop 1280px for the opening and the founder flow.
 
-Prep: seeded campaign visible on `/`, demo wallet funded with a little devnet SOL for display only, a page with the claim code ready, browser at 390px width, no key files or `.env` visible on screen.
+## Prep before recording (a URL pays once per campaign)
 
-## Full cut (target 2:30)
+1. Fresh campaign: `pnpm exec tsx scripts/seed-campaign.ts --keypair ~/.config/solbuzz/deployer.json --verifier BFnwLUCAKdUJN3Yv8Pcq2uDTC3QGXchWZjva7TuNuiGN --api https://solbuzz.vercel.app --campaign-id <new number>`
+2. Fresh claim wallet: `solana-keygen new --no-bip39-passphrase -s -o ~/.config/solbuzz/claimant2.json`, claim code is `SB-` plus the first 8 characters of its address.
+3. New public Gist from the text of Post A in `docs/demo/posts.md` with that code, kept open in a tab.
+4. Wallet browser extension or MWA ready with a little devnet SOL (display only). Explorer tab ready.
+5. Clean tabs: `/`, `/campaigns`, the Gist, Explorer.
 
-| Time | Step | Screen | Voice-over |
-|---|---|---|---|
-| 0:00-0:15 | Problem | Title card, then home `/` at 390px | Creators get paid late or not at all for promoting a product. SolBuzz pays a verified post in SOL, from escrow, on Solana. |
-| 0:15-0:30 | 1. Seeded campaign | Home: Dev3pack Global Hackathon card, 0.05 SOL reward, remaining pool from chain | Here is a live campaign. The pool is held on-chain by the escrow program, the remaining amount is read from the chain. |
-| 0:30-0:50 | 2. Claim code | Tap card, claim sheet opens, paste wallet, code `SB-xxxxxxxx` appears | Paste your wallet address and you get a claim code derived from it. The post has to contain it, so nobody can claim a post they did not write. |
-| 0:50-1:10 | 3. Paste the URL | Show the published page with keyword, link and code, paste URL, tap Verify & Claim | The post mentions Dev3pack, links the campaign site and carries the code. Paste the URL and verify. |
-| 1:10-1:35 | 4. Progress and result | Scraping, checking, paying, paid; snippet, word count, explorer link | The server reads the page, checks keyword, domain, word count and code, then the verifier signs the payout. (Say the measured time only if measured.) |
-| 1:35-1:55 | 5. On-chain proof | Open the explorer link (devnet), then wallet balance | The transfer is on devnet. The wallet balance went up by the reward. |
-| 1:55-2:10 | 6. Duplicate | Paste the same URL again, Duplicate blocked | The same URL again is blocked. A receipt account derived from the URL hash already exists on-chain. |
-| 2:10-2:30 | 7. Founder path | `/launch`, connect wallet, create campaign, sign, it appears on `/` | Founders create a campaign, fund the escrow with one signature, and it shows up in the feed. If devnet is flaky show the seeded campaign instead and say so. |
-| 2:30-2:40 | Honest close | Text on screen: devnet only, exact-copy hash, trusted verifier key | Limits: devnet, the hash catches exact copies only, the verifier is a trusted key. |
-
-Steps 1 to 6 are the P0 path, all inside 2:10.
-
-## 30 second cut
+## Full cut
 
 | Time | Screen | Voice-over |
 |---|---|---|
-| 0:00-0:08 | Campaign on `/`: Dev3pack Global Hackathon, 0.05 SOL per verified post, pool remaining | A live campaign: 0.05 SOL per verified post, escrowed on Solana. |
-| 0:08-0:18 | Paste a post URL with Dev3pack, hack.dev3pack.xyz and the claim code, tap Verify & Claim | Paste a published post that mentions Dev3pack, links the site and has your claim code. Verify and claim. |
-| 0:18-0:25 | Progress to paid, explorer link | The page is read, checked and the payout is sent. (Fixture mode label if fixtures are used.) |
-| 0:25-0:30 | Explorer, balance up, then same URL: Duplicate blocked | The transfer is on-chain. The same URL again is blocked. |
+| 0:00-0:15 | Home `/`, hero, slow scroll | Startups need distribution. Ads cost money up front, and affiliate platforms take fees and pay in thirty days. A five-cent bounty for a good post is impossible. Mareo makes it work on Solana. |
+| 0:15-0:30 | Tap "Campaigns", the card grid | Every campaign is an escrow. The reward and the pool are read straight from the chain, and the pool is locked until a post is verified. |
+| 0:30-0:45 | Open the Dev3pack card, tap Claim, paste wallet, claim code appears | A creator pastes a wallet and gets a claim code derived from it. The post must contain that code, so nobody can claim a post they did not write. |
+| 0:45-1:00 | Switch to the Gist: keyword, link, code highlighted | Here is the post: it mentions Dev3pack, links the campaign site, and carries the code. Plain text, public page, any platform that renders text. |
+| 1:00-1:25 | Paste the URL, Verify and Claim, progress steps to Paid | Paste the URL. Firecrawl reads the page. The server checks the keyword, the link, the word count and the code, then the verifier signs the payout. Real scrape, real transaction: about six seconds. |
+| 1:25-1:45 | Explorer link (cluster=devnet), then wallet balance up by the reward | There it is on devnet: zero point zero five SOL from the escrow to the creator. No invoice, no KYC, no waiting. |
+| 1:45-2:00 | Paste the same URL again, "Duplicate" | Same URL again: blocked. A receipt account derived from the URL hash already exists on-chain, so one post pays once per campaign. |
+| 2:00-2:15 | `/launch` at 1280px: type title, quick-pick 0.05 and 1 SOL, live preview card updates, sign, success link | Founders launch in four steps. Pick the reward and the pool, watch the card preview, sign once, and the escrow is funded. Share the link and the campaign is live. |
+| 2:15-2:25 | Black card with three lines of text, Mareo logo | Limits, honestly: devnet only, the hash catches exact copies, and the verifier is a trusted key. Mareo: pay for proof, on Solana. |
+
+## 2:00 cut (drop if running long)
+
+Cut the Gist close-up (0:45-1:00) to five seconds and the `/launch` section to ten seconds by showing only the preview card and the success screen. Everything else stays.
+
+## If something goes wrong on camera
+
+- Firecrawl or RPC slow: keep rolling, say "devnet RPC is busy", retake only that clip.
+- `/launch` signing fails: show the seeded campaign instead and say so. Do not show a fixture result as live.
+- Never claim a measured number you did not time in that take.
 
 ## Shot checklist
 
-- Phone viewport 390px, no browser extensions visible, no wallet seed or keypair on screen.
-- Explorer cluster is devnet in the URL.
-- Fixture label visible if fixtures are used.
-- Re-seed a campaign (`--campaign-id`) before each take; a URL pays once per campaign.
+- Explorer URL ends with `cluster=devnet`.
+- Wallet shows the balance before and after the claim.
+- Claim code visible in both the claim sheet and the Gist.
+- Logo and the three-line limits card ready as the last frame.
