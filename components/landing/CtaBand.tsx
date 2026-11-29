@@ -11,8 +11,8 @@ export function CtaBand() {
           <p className="sb-lead">Fund a pool in under a minute and let creators earn it one verified post at a time.</p>
           <div className="sb-hero__actions">
             <BlueLink href="/launch">Launch a campaign</BlueLink>
-            <BlueLink href="/#campaigns" tone="ghost">
-              See live campaigns
+            <BlueLink href="/campaigns" tone="ghost">
+              Browse campaigns
             </BlueLink>
           </div>
         </div>

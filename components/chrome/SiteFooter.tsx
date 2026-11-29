@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BrandMark } from "@/components/ui/Icons";
+import { Logo } from "@/components/ui/Logo";
 
 export function SiteFooter() {
   return (
@@ -7,8 +7,7 @@ export function SiteFooter() {
       <div className="sb-container sb-footer__grid">
         <div>
           <Link href="/" className="sb-footer__brand" aria-label="SolBuzz home">
-            <BrandMark size={28} />
-            <span className="sb-display sb-display--s sb-serif">SolBuzz</span>
+            <Logo size={36} />
           </Link>
           <p className="sb-body" style={{ marginTop: 16, maxWidth: 320 }}>
             Founders lock SOL in escrow. Creators publish a post and are paid on the spot, no invoices and no waiting.
@@ -18,8 +17,8 @@ export function SiteFooter() {
           <h2 className="sb-footer__heading">Product</h2>
           <ul className="sb-footer__list">
             <li>
-              <Link className="sb-footer__link" href="/#campaigns">
-                Live campaigns
+              <Link className="sb-footer__link" href="/campaigns">
+                Campaigns
               </Link>
             </li>
             <li>

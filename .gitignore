@@ -20,3 +20,4 @@ coverage/
 
 # purchased template export, not redistributable
 Artify AI*.html
+.vercel

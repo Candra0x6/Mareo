@@ -16,7 +16,7 @@ export function Hero() {
           a quick check.
         </p>
         <div className="sb-hero__actions">
-          <BlueLink href="/#campaigns">Browse campaigns</BlueLink>
+          <BlueLink href="/campaigns">Browse campaigns</BlueLink>
           <BlueLink href="/launch" tone="ghost">
             Launch a campaign
           </BlueLink>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BrandMark } from "@/components/ui/Icons";
+import { Logo } from "@/components/ui/Logo";
 import { ConnectWalletButton } from "@/components/wallet/ConnectWalletButton";
 
 export function SiteHeader() {
@@ -7,11 +7,11 @@ export function SiteHeader() {
     <header>
       <nav className="sb-nav" aria-label="Main">
         <Link href="/" className="sb-nav__brand" aria-label="SolBuzz home">
-          <BrandMark />
+          <Logo variant="mark" size={30} />
         </Link>
         <ul className="sb-nav__links">
           <li>
-            <Link href="/#campaigns" className="sb-nav__link">
+            <Link href="/campaigns" className="sb-nav__link">
               Campaigns
             </Link>
           </li>

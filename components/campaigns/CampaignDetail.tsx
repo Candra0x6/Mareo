@@ -8,6 +8,8 @@ import { explorerAddressUrl } from "@/lib/client/config";
 import type { CampaignDto, PayoutDto } from "@/lib/shared/types";
 import { BlueButton, BlueLink } from "@/components/ui/BlueButton";
 import { ArrowUpRightIcon } from "@/components/ui/Icons";
+import { ProgressRing } from "@/components/ui/ProgressRing";
+import { CampaignAvatar } from "./CampaignAvatar";
 import { AudioPitch } from "./AudioPitch";
 import { ClaimSheet } from "./ClaimSheet";
 
@@ -65,7 +67,7 @@ export function CampaignDetail({ pda }: { pda: string }) {
           {state.status === "error" ? (
             <BlueButton onClick={() => void refresh()}>Try again</BlueButton>
           ) : (
-            <BlueLink href="/#campaigns">Browse campaigns</BlueLink>
+            <BlueLink href="/campaigns">Browse campaigns</BlueLink>
           )}
         </div>
       </div>
@@ -79,13 +81,18 @@ export function CampaignDetail({ pda }: { pda: string }) {
   return (
     <div className="sb-container sb-detail">
       <header className="sb-detail__header">
-        <div className="sb-campaign__chips">
-          <span className="sb-chip">{campaign.targetDomain}</span>
-          {claimable ? (
-            <span className="sb-chip sb-chip--success">Live</span>
-          ) : (
-            <span className="sb-chip sb-chip--warning">{campaign.isActive ? "Pool empty" : "Closed"}</span>
-          )}
+        <div className="sb-detail__identity">
+          <span className="sb-detail__avatar">
+            <CampaignAvatar seed={campaign.pda} keyword={campaign.keyword} title={campaign.title} size={72} />
+          </span>
+          <div className="sb-campaign__chips">
+            <span className="sb-chip">{campaign.targetDomain}</span>
+            {claimable ? (
+              <span className="sb-chip sb-chip--success">Live</span>
+            ) : (
+              <span className="sb-chip sb-chip--warning">{campaign.isActive ? "Pool empty" : "Closed"}</span>
+            )}
+          </div>
         </div>
         <h1 className="sb-display sb-display--l">{campaign.title}</h1>
         <p className="sb-lead">{campaign.pitch}</p>
@@ -102,17 +109,12 @@ export function CampaignDetail({ pda }: { pda: string }) {
           <h2 id="summary-title" className="sb-footer__heading">
             Reward pool
           </h2>
-          <p className="sb-display sb-display--m">{formatSol(campaign.rewardLamports)} SOL</p>
-          <p className="sb-small">paid for each verified post</p>
-          <div
-            className="sb-progress"
-            role="progressbar"
-            aria-label="Pool remaining"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={percent}
-          >
-            <span style={{ width: `${percent}%` }} />
+          <div className="sb-detail__reward">
+            <div>
+              <p className="sb-display sb-display--m">{formatSol(campaign.rewardLamports)} SOL</p>
+              <p className="sb-small">per verified post</p>
+            </div>
+            <ProgressRing percent={percent} size={88} label="Pool remaining" />
           </div>
           <dl className="sb-facts">
             <div>

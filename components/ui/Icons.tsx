@@ -86,16 +86,30 @@ export function WalletIcon(props: IconProps) {
   );
 }
 
-export function BrandMark({ size = 22 }: IconProps) {
+export function UsersIcon(props: IconProps) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="sb-mark" x1="4" y1="28" x2="28" y2="4" gradientUnits="userSpaceOnUse">
-          <stop stopColor="rgb(66,170,255)" />
-          <stop offset="1" stopColor="rgb(197,114,238)" />
-        </linearGradient>
-      </defs>
-      <path d="M18.5 3L6.5 18.2h7.2L12 29l13.5-16.2h-7.6z" fill="url(#sb-mark)" />
-    </svg>
+    <Svg {...props}>
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" />
+      <path d="M16 5.2a3.2 3.2 0 010 5.6M17.5 14.4c1.7.7 2.7 2.3 3 4.6" />
+    </Svg>
+  );
+}
+
+export function CoinIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M8.5 10h7M8.5 14h7" />
+    </Svg>
+  );
+}
+
+export function LinkIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1" />
+      <path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" />
+    </Svg>
   );
 }

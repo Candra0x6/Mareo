@@ -1,3 +1,4 @@
+import type { CampaignDto } from "@/lib/shared/types";
 import { parseSolToLamports } from "./lamports";
 
 export type LaunchFields = {
@@ -105,4 +106,56 @@ export function describeSendError(error: unknown): string {
     return "The transaction expired before it confirmed. Try again.";
   }
   return "The transaction did not go through. Nothing was charged for a failed transaction, so you can try again.";
+}
+
+export const LAUNCH_STEPS = [
+  { key: "details", label: "Details", fields: ["title", "pitch", "domain", "keyword"] },
+  { key: "reward", label: "Reward", fields: ["reward", "pool", "minWords"] },
+  { key: "fund", label: "Fund", fields: [] },
+] as const satisfies readonly { key: string; label: string; fields: readonly LaunchFieldName[] }[];
+
+const LAMPORTS_PER_SOL = 1_000_000_000n;
+
+export function solToUnits(input: string, decimals: number): number | null {
+  const lamports = parseSolToLamports(input);
+  if (lamports === null) return null;
+  return Number(lamports / (LAMPORTS_PER_SOL / 10n ** BigInt(decimals)));
+}
+
+export function unitsToSol(units: number, decimals: number): string {
+  const scale = 10 ** decimals;
+  const whole = Math.floor(units / scale);
+  const fraction = String(units % scale)
+    .padStart(decimals, "0")
+    .replace(/0+$/, "");
+  return fraction.length > 0 ? `${whole}.${fraction}` : String(whole);
+}
+
+export function postsFunded(fields: LaunchFields): bigint {
+  const reward = parseSolToLamports(fields.reward);
+  const pool = parseSolToLamports(fields.pool);
+  if (reward === null || pool === null || reward === 0n) return 0n;
+  return pool / reward;
+}
+
+export function previewCampaign(fields: LaunchFields): CampaignDto {
+  const reward = parseSolToLamports(fields.reward) ?? 0n;
+  const pool = parseSolToLamports(fields.pool) ?? 0n;
+  return {
+    pda: `preview:${normalizeDomain(fields.domain)}:${fields.keyword.trim().toLowerCase()}:${fields.title.trim().toLowerCase()}`,
+    creator: "",
+    verifier: "",
+    campaignId: "0",
+    title: fields.title.trim() || "Your campaign title",
+    pitch: fields.pitch.trim() || "One line that tells creators what to post.",
+    targetDomain: normalizeDomain(fields.domain) || "yourdomain.com",
+    keyword: fields.keyword.trim(),
+    minWordCount: Number(fields.minWords) || 0,
+    rewardLamports: reward.toString(),
+    remainingLamports: pool.toString(),
+    claimsCount: 0,
+    isActive: true,
+    createdAt: new Date(0).toISOString(),
+    audioUrl: null,
+  };
 }

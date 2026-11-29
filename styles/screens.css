@@ -253,81 +253,10 @@
     }
   }
 
-  .sb-campaign {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: 24px;
-    transition:
-      border-color 0.25s ease,
-      box-shadow 0.25s ease;
-  }
-
-  @media (pointer: fine) {
-    .sb-campaign[data-claimable="true"]:hover {
-      border-color: rgba(82, 162, 237, 0.55);
-      box-shadow:
-        var(--sb-card-shadow),
-        0 0 32px rgba(37, 139, 255, 0.14);
-    }
-  }
-
   .sb-campaign__chips {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-  }
-
-  .sb-campaign__title {
-    font-size: 1.5rem;
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-  }
-
-  .sb-campaign__link {
-    position: relative;
-    z-index: 2;
-  }
-
-  .sb-campaign__pitch {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    font-size: 0.9375rem;
-    line-height: 1.6;
-  }
-
-  .sb-campaign__reward {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    margin-top: auto;
-  }
-
-  .sb-campaign__amount {
-    font-size: 1.75rem;
-    font-weight: 500;
-    letter-spacing: -0.04em;
-    color: var(--sb-blue-light);
-  }
-
-  .sb-campaign__pool {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .sb-campaign__claim::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: var(--sb-radius-card);
-  }
-
-  .sb-campaign-skeleton {
-    height: 340px;
   }
 
   .sb-empty {
@@ -533,18 +462,6 @@
     padding-top: 130px;
   }
 
-  .sb-page__header {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
-    max-width: 720px;
-  }
-
-  .sb-page__panel {
-    max-width: 760px;
-  }
-
   .sb-launch {
     display: flex;
     flex-direction: column;
@@ -560,16 +477,6 @@
     .sb-launch__pair {
       grid-template-columns: 1fr 1fr;
     }
-  }
-
-  .sb-launch__gate {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: 20px;
-    border: 1px solid var(--sb-border);
-    border-radius: 20px;
-    background: var(--sb-blue-tint);
   }
 
   .sb-detail {
